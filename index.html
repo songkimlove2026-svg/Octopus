@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HK Pharmacy Dashboard</title>
+  <link rel="stylesheet" href="css/common.css">
+</head>
+<body class="dashboard-shell">
+  <header class="dashboard-header">
+    <div>
+      <p class="eyebrow">HK Pharmacy Sector</p>
+      <h1>Octopus Payment Dashboard</h1>
+    </div>
+    <div class="header-meta">
+      <span id="activeFilterCount">All merchants</span>
+      <span id="lastUpdated">Region A</span>
+    </div>
+  </header>
+
+  <main class="iframe-layout">
+    <section class="iframe-panel iframe-panel-a">
+      <iframe
+        id="regionAFrame"
+        title="Region A Filters and Statistics"
+        src="region-a.html"
+      ></iframe>
+    </section>
+    <section class="iframe-panel placeholder-panel">
+      <h2>Region B</h2>
+      <p>Map and commercial analysis</p>
+    </section>
+    <section class="iframe-panel placeholder-panel">
+      <h2>Region C</h2>
+      <p>Service insights</p>
+    </section>
+  </main>
+
+  <script>
+    window.addEventListener("message", function (event) {
+      if (!event.data || event.data.type !== "FILTER_CHANGE") return;
+
+      var filters = event.data.filters || {};
+      var active = 0;
+      ["district", "chainType", "octopus"].forEach(function (key) {
+        if (filters[key] && filters[key] !== "all") active += 1;
+      });
+      if (filters.minRating && Number(filters.minRating) > 0) active += 1;
+
+      document.getElementById("activeFilterCount").textContent =
+        active === 0 ? "All merchants" : active + " active filters";
+    });
+  </script>
+</body>
+</html>
